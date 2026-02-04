@@ -6,10 +6,10 @@ from kivy.uix.boxlayout import BoxLayout
 
 
 senderfrequenzen = {"OE3" : 88.5,
-                     "U1T" : 102.6,
+                     "U1T" : 94.2,
                     "RadioT" : 94.6,
                     "FM4" : 99.9,
-                    "Kronehit" : 98.8,
+                    "Kronehit" : 106.5,
                     "OE1" : 92.5
                     }
 
@@ -48,6 +48,10 @@ class RadioScreen(Screen):
             self.radio_hw.set_frequency(f)
         except Exception as e:
             print (f"Fehler beim Umschalten: {e}")
+
+    def on_leave(self):
+        self.radio_hw.stop_radio()
+        print("RadioScreen verlassen: Radio gestoppt")
 
 
 

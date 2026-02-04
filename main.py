@@ -12,6 +12,7 @@ from kivy.config import Config
 
 Config.set('graphics','fullscreen','auto')
 Config.set('graphics', 'show_cursor','0')
+Config.set('input', 'mouse', 'mouse,multitouch_on_demand')
 from radio_screen import RadioScreen
 from bt_screen import BTScreen
 
@@ -53,9 +54,11 @@ class AutoradioWidget(GridLayout):
 
     def radio_press(self, instance):
         self.sm.current = "radio_screen"
+        self.radio_hw.set_frequency(88.5)
         print("Wechsle zum radio screen")
 
     def bluetooth_press(self,instance):
+        self.radio_hw.stop_radio()
         self.sm.current = "bt_screen"
         print("Wechsle zum bluetooth screen")
 

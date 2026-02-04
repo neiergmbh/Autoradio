@@ -20,14 +20,19 @@ class RadioHandler:
             print(f"Fehler beim Starten des Radios: {e}")
 
     def stop_radio(self):
-        if self.process:
-            try:
-                os.killpg(os.getpgid(self.process.pid), signal.SIGTERM)
+        try:
+            subprocess.run("pkill -9 rtl_fm", shell=True)
+            subprocess.run("pkill -9 aplay", shell=True)
+
+            if self.process:
                 self.process = None
-                print("Radio gestoppt.")
-            except Exception as e:
-                print(f"Fehler beim Stoppen: {e}")
+
+            print("Radio wurde Beendet")
+
+        except Exception as e:
+            print(f"Fehler beim Stoppen: {e}")
 
     def close(self):
         self.stop_radio()
+
 
