@@ -5,10 +5,10 @@ from kivy.uix.carousel import Carousel
 from kivy.uix.boxlayout import BoxLayout
 
 
-senderfrequenzen = {"OE3" : 88.5,
+senderfrequenzen = {"OE3" : 103.0,
                      "U1T" : 94.2,
                     "RadioT" : 94.6,
-                    "FM4" : 99.9,
+                    "FM4" :102.5,
                     "Kronehit" : 106.5,
                     "OE1" : 92.5
                     }

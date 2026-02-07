@@ -72,7 +72,16 @@ class AutoradioApp(App):
 
 
 if __name__ == '__main__':
-    AutoradioApp().run()
+    app=AutoradioApp()
+    try:
+        app.run()
+    except KeyboardInterrupt:
+        print("Autoradio wird beendet...")
+
+        if hasattr(app, 'root') and not app.root:
+            app.root.radio_hw.stop_radio()
+
+        print("Hardware-Ressourcen freigegeben. Tschüss")
 
 
 
