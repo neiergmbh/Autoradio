@@ -3,7 +3,6 @@ import subprocess
 
 
 def get_paired_devices():
-    """Holt die Liste der bereits mit dem Pi gekoppelten Geräte"""
     try:
         raw_output = subprocess.check_output("bluetoothctl devices", shell=True).decode()
 

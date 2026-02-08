@@ -35,7 +35,7 @@ Builder.load_string("""
             size_hint_y: 0.2
             spacing:10
             Button:
-                text: "Musikbox-Modus"
+                text: "new phone"
                 on_release: root.start_pairing()
             Button:
                 text: "Liste aktuallisieren"
@@ -66,7 +66,6 @@ class BTScreen(Screen):
             self.ids.device_container.add_widget(new_btn)
 
     def verbindung_starten(self, instance):
-        """Wird aufgerufen, wenn ein Geräte-Butten gedrückt wird"""
         ziel_mac = instance.mac_id
         original_text = instance.device_name
 
