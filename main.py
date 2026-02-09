@@ -78,7 +78,7 @@ if __name__ == '__main__':
     except KeyboardInterrupt:
         print("Autoradio wird beendet...")
 
-        if hasattr(app, 'root') and not app.root:
+        if hasattr(app, 'root') and app.root:
             app.root.radio_hw.stop_radio()
 
         print("Hardware-Ressourcen freigegeben. Tschüss")

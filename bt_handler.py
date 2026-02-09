@@ -43,7 +43,6 @@ def activate_pairing_mode():
         print(f"Fehler beim Aktivieren des Pairing-Modus: {e}")
 
 def connect_device(mac_adresse):
-    """Connect to a device"""
     try:
         subprocess.run(f"bluetoothctl trust {mac_adresse}", shell=True)
         print(f"Verbinde mit {mac_adresse}...")
@@ -68,7 +67,6 @@ def is_connected(mac_adresse):
         print(f"Fehler bei Statusprüfung: {e}")
         return False
 def disconnect_all():
-    """Disconnect all devices """
     try:
         info = subprocess.check_output("bluetoothctl info", shell=True).decode()
 

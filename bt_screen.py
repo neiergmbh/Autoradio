@@ -35,7 +35,7 @@ Builder.load_string("""
             size_hint_y: 0.2
             spacing:10
             Button:
-                text: "new phone"
+                text: "new Phone"
                 on_release: root.start_pairing()
             Button:
                 text: "Liste aktuallisieren"
